@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="slider" aria-label="Birthday message slides">
+        <section class="slide active">
+            <div class="sparkles" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <div class="gift" aria-hidden="true">
+                <div class="lid"></div>
+                <div class="box"></div>
+                <div class="ribbon"></div>
+            </div>
+
+            <p class="eyebrow">A tiny surprise for you</p>
+            <h1>Happy Birthday Mr. Gautam  NOnsence!</h1>
+            <p class="lead">Today is all about your smile, your dreams, and the joy you bring into every little moment.</p>
+        </section>
+
+        <section class="slide">
+            <div class="balloons" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <p class="eyebrow">For the sweetest one</p>
+            <h2>You Deserve it haramiiii</h2>
+            <p>
+                Literally, I am very lucky to have you as someone close to me.
+                You are the only one who tolerates all my madness, so I love you more and more.
+            </p>
+        </section>
+
+        <section class="slide">
+            <div class="cake" aria-hidden="true">
+                <div class="flame"></div>
+                <div class="candle"></div>
+                <div class="top"></div>
+                <div class="base"></div>
+            </div>
+
+            <p class="eyebrow">My wish for you</p>
+            <h2>Keep Shining</h2>
+            <p>
+                May your smile shine brighter than the stars, your dreams come true,
+                and your life be filled with endless happiness.
+            </p>
+            <strong class="closing">Have an amazing birthday!</strong>
+        </section>
+
+    </main>
+
+    <script>
+        const slides = Array.from(document.querySelectorAll('.slide'));
+        let currentSlide = 0;
+        const slideDelay = 3500;
+
+        function showSlide(index) {
+            currentSlide = (index + slides.length) % slides.length;
+
+            slides.forEach((slide, slideIndex) => {
+                slide.classList.toggle('active', slideIndex === currentSlide);
+            });
+        }
+
+        showSlide(0);
+        setInterval(() => {
+            showSlide(currentSlide + 1);
+        }, slideDelay);
+    </script>
+</body>
+</html>
